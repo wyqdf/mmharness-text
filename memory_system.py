@@ -7,7 +7,10 @@ import threading
 from abc import ABC, abstractmethod
 from typing import Any
 
-from .llm import LLMCallable
+try:
+    from .llm import LLMCallable
+except ImportError:
+    from llm import LLMCallable
 
 
 def extract_json_field(text: str, field: str, default: str = "") -> str:
