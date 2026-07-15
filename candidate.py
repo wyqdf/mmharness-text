@@ -1,5 +1,6 @@
 """Few-Shot Memory using all training examples."""
 
+import hashlib
 import json
 import random
 from typing import Any
@@ -21,6 +22,11 @@ PROMPT_TEMPLATE = """Solve the problem below based on the examples provided.
 {{"reasoning": "[your reasoning]", "final_answer": "[your answer]"}}"""
 
 MAX_CHARS = 30000
+
+
+def _seed_for_input(input: str) -> int:
+    """Return a stable per-input seed across Python processes."""
+    return int.from_bytes(hashlib.sha256(input.encode()).digest()[:8], "big")
 
 
 class FewShotAll(MemorySystem):
@@ -60,7 +66,7 @@ class FewShotAll(MemorySystem):
 
     def predict(self, input: str) -> tuple[str, dict[str, Any]]:
         """Generate prediction using accumulated few-shot examples."""
-        seed = hash(input) & 0xFFFFFFFF
+        seed = _seed_for_input(input)
         examples_section = self._format_examples_section(seed=seed)
         prompt = PROMPT_TEMPLATE.format(
             examples_section=examples_section,
