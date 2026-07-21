@@ -1,4 +1,0 @@
-interface:
-  display_name: "Meta Harness Official Git"
-  short_description: "Official Meta-Harness prompt adapted for git candidates."
-  default_prompt: "Run one official-style git-native Meta-Harness iteration."
