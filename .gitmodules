@@ -1,0 +1,4 @@
+[submodule "v4/mmharness-text-git-v4/harness"]
+	path = v4/mmharness-text-git-v4/harness
+	url = git@github.com:wyqdf/mmharness-text.git
+	branch = baseline/fewshot_all

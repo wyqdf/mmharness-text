@@ -1,0 +1,29 @@
+[model]
+default = "your-solver-model"
+temperature = 0.0
+timeout = 180
+max_retries = 5
+
+[solver]
+model = "your-solver-model"
+temperature = 0.0
+max_concurrent_requests = 24
+max_retries = 5
+timeout = 180
+
+[[providers]]
+name = "openai_compatible"
+api_base = "https://your-solver-endpoint.example/v1"
+api_key_env = "SOLVER_API_KEY"
+models = ["your-solver-model"]
+weight = 1
+
+[proposer]
+model = "your-proposer-model"
+base_url = "https://your-proposer-endpoint.example"
+auth_token_env = "PROPOSER_AUTH_TOKEN"
+
+[memory_llm]
+model = "your-memory-model"
+base_url = "https://your-memory-endpoint.example"
+auth_token_env = "MEMORY_LLM_AUTH_TOKEN"
