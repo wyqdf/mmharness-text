@@ -1,4 +1,6 @@
-注：，与domainspecific高度重复，但本身对proposer并没有正影响或负影响。
+注：某种意外导致的历史残留，与domainspecific高度重复，但本身对proposer并没有正影响或负影响。
+
+
 
 # Benchmark Contract
 
